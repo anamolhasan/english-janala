@@ -52,7 +52,7 @@ const loadWordDetails = (id) => {
 };
 
 const displayWordDetails = (word) => {
-    console.log(word.data); // ডাটা চেক করার জন্য
+    console.log(word.data.synonyms); // ডাটা চেক করার জন্য
 
     // Modal ওপেন করো
     document.getElementById('modalWordDetails').showModal();
@@ -60,24 +60,27 @@ const displayWordDetails = (word) => {
     // Modal Content আপডেট করো
     const detailsContainer = document.getElementById('details-container');
     
+    let synonymsHTML = word.data.synonyms
+    .map(i => `<span class="px-3 py-1 bg-blue-200 rounded-md text-[18px] font-[500]">${i}</span>`)
+    .join(' ');
+
     detailsContainer.innerHTML = `
         <div class="card bg-base-100 w-96 shadow-sm p-4">
-            <h2 class="card-title text-2xl font-bold">${word.data.word} (<i class="fa-solid fa-microphone-lines"></i>:${word.data.pronunciation} )</h2>
-            <h3 class="text-gray-600 py-2 text-xl font-bold">${Object.keys(word.data)[1]}</h3>
-            <h3 class="text-gray-600 py-2 text-sm font-bold">${word.data.meaning}</h3>
+            <h2 class="card-title text-2xl font-bold">${word.data.word} (<i class="fa-solid fa-microphone-lines"></i>:${word.data.pronunciation == null ?``:`${word.data.pronunciation}`} )</h2>
+           
+           <div>
+                     <h3 class="text-gray-600 py-2 text-xl font-bold">${Object.keys(word.data)[1]} :</h3>
+                    <p class="bangla text-sm font-[500]">${word.data.meaning?word.data.meaning:'<span class="text-red-600" >অর্থ পাওয়া যায় নাই</span>' }</p>
+                </div>
             <h3 class="text-gray-600 py-2 text-xl font-bold">Example</h3>
              <h3 class="text-gray-600 py-2 text-sm ">${word.data.sentence}</h3>
-             <h3 class="text-gray-600 py-2 text-xl font-bold">সমার্থক শব্দ গুলো</h3>
-             <div>
-                <button class="btn">Default</button>
-                <button class="btn">Default</button>
-                <button class="btn">Default</button>
-             </div>
-
-            <div class="mt-4">
-                <strong>Example:</strong> 
-                <p class="italic text-gray-500">${word.example || "No example available."}</p>
-            </div>
+           
+              <div>
+                    <h2 class="text-gray-600 py-2 text-xl font-bold">সমার্থক শব্দ গুলো :</h2>
+                    <div class="flex gap-4 flex-wrap mt-2 w-[90%]">
+                        ${synonymsHTML} 
+                    </div>
+                </div>
 
             <div class="modal-action">
                 <form method="dialog">
@@ -139,7 +142,7 @@ const displayCategoryWord = (words)=>{
              </div>
             <div class="flex  justify-between px-8">
                 <i class="fa-solid fa-circle-info" onclick='loadWordDetails(${word.id})'></i>
-                <i class="fa-solid fa-volume-high"></i>
+                <i onclick="pronounceWord('${word.word}')" class="fa-solid fa-volume-high"></i>
             </div>
         </div>
         `
@@ -147,7 +150,11 @@ const displayCategoryWord = (words)=>{
     }
 }
 
-
+function pronounceWord(word) {
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = 'en-EN'; 
+    window.speechSynthesis.speak(utterance);
+}
 // Call the function
 loadCategory();
 // loadWord()

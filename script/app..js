@@ -40,6 +40,77 @@ const loadCategoryWord =  (id) => {
       })
 };
 
+
+const loadWordDetails = (id) => {
+    const url = `https://openapi.programming-hero.com/api/word/${id}`;
+    fetch(url)
+        .then(res => res.json())
+        .then(data => {
+            displayWordDetails(data);
+        })
+        .catch(err => console.error("Error fetching data:", err)); // Error handling
+};
+
+const displayWordDetails = (word) => {
+    console.log(word.data); // ডাটা চেক করার জন্য
+
+    // Modal ওপেন করো
+    document.getElementById('modalWordDetails').showModal();
+
+    // Modal Content আপডেট করো
+    const detailsContainer = document.getElementById('details-container');
+    
+    detailsContainer.innerHTML = `
+        <div class="card bg-base-100 w-96 shadow-sm p-4">
+            <h2 class="card-title text-2xl font-bold">${word.data.word} (<i class="fa-solid fa-microphone-lines"></i>:${word.data.pronunciation} )</h2>
+            <h3 class="text-gray-600 py-2 text-xl font-bold">${Object.keys(word.data)[1]}</h3>
+            <h3 class="text-gray-600 py-2 text-sm font-bold">${word.data.meaning}</h3>
+            <h3 class="text-gray-600 py-2 text-xl font-bold">Example</h3>
+             <h3 class="text-gray-600 py-2 text-sm ">${word.data.sentence}</h3>
+             <h3 class="text-gray-600 py-2 text-xl font-bold">সমার্থক শব্দ গুলো</h3>
+             <div>
+                <button class="btn">Default</button>
+                <button class="btn">Default</button>
+                <button class="btn">Default</button>
+             </div>
+
+            <div class="mt-4">
+                <strong>Example:</strong> 
+                <p class="italic text-gray-500">${word.example || "No example available."}</p>
+            </div>
+
+            <div class="modal-action">
+                <form method="dialog">
+                    <button class="btn">Close</button>
+                </form>
+            </div>
+        </div>
+    `;
+};
+
+// Display category function
+const displayCategori = (lessons) => {
+    // console.log(lessons);
+
+    const categoriContainer = document.getElementById('categori-container');
+    categoriContainer.innerHTML = ''; // আগের ডাটা মুছে নতুন যোগ করতে
+
+    lessons.forEach(lesson => {
+        // console.log(lesson);
+
+        // সরাসরি বোতাম তৈরি করা হলো
+        const button = document.createElement('button');
+      
+        button.innerHTML = `
+       <button id='btn-${lesson.level_no}' onclick='loadCategoryWord(${lesson.level_no})' class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i>Lesson ${lesson.level_no}</button>
+        `;
+
+        // বোতামকে কন্টেইনারে অ্যাড করা
+        categoriContainer.appendChild(button);
+    });
+};
+
+
 const displayCategoryWord = (words)=>{
     // console.log(words)
     const displayCategoryWord = document.getElementById('displayCategoryWord')
@@ -67,7 +138,7 @@ const displayCategoryWord = (words)=>{
                 <p class='text-sm font-semibold text-gray-500'>${word.meaning == null ?``:`${word.meaning}`} , ${word.pronunciation}</p>
              </div>
             <div class="flex  justify-between px-8">
-                <i class="fa-solid fa-circle-info"></i>
+                <i class="fa-solid fa-circle-info" onclick='loadWordDetails(${word.id})'></i>
                 <i class="fa-solid fa-volume-high"></i>
             </div>
         </div>
@@ -75,27 +146,6 @@ const displayCategoryWord = (words)=>{
        displayCategoryWord.appendChild(div)
     }
 }
-// Display category function
-const displayCategori = (lessons) => {
-    // console.log(lessons);
-
-    const categoriContainer = document.getElementById('categori-container');
-    categoriContainer.innerHTML = ''; // আগের ডাটা মুছে নতুন যোগ করতে
-
-    lessons.forEach(lesson => {
-        // console.log(lesson);
-
-        // সরাসরি বোতাম তৈরি করা হলো
-        const button = document.createElement('button');
-      
-        button.innerHTML = `
-       <button id='btn-${lesson.level_no}' onclick='loadCategoryWord(${lesson.level_no})' class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i>Lesson ${lesson.level_no}</button>
-        `;
-
-        // বোতামকে কন্টেইনারে অ্যাড করা
-        categoriContainer.appendChild(button);
-    });
-};
 
 
 // Call the function

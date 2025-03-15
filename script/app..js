@@ -65,8 +65,8 @@ const displayWordDetails = (word) => {
     .join(' ');
 
     detailsContainer.innerHTML = `
-        <div class="card bg-base-100 w-96 shadow-sm p-4">
-            <h2 class="card-title text-2xl font-bold">${word.data.word} (<i class="fa-solid fa-microphone-lines"></i>:${word.data.pronunciation == null ?``:`${word.data.pronunciation}`} )</h2>
+        <div class=" bg-base-100 w-96 shadow-sm p-4">
+            <h2 class=" text-2xl font-bold">${word.data.word} (<i class="fa-solid fa-microphone-lines"></i>:${word.data.pronunciation == null ?``:`${word.data.pronunciation}`} )</h2>
            
            <div>
                      <h3 class="text-gray-600 py-2 text-xl font-bold">${Object.keys(word.data)[1]} :</h3>

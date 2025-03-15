@@ -11,6 +11,13 @@
 
     <!-- fontawsom link -->
     <script src="https://kit.fontawesome.com/1be1fc140b.js" crossorigin="anonymous" ></script>
+
+    <style>
+      .active{
+          background-color:#FF1F3D ;
+          color: white;
+      }
+  </style>
 </head>
 <body>
     <header class="container mx-auto  ">
@@ -54,6 +61,37 @@
          </section>
     </header>
    <main>
+       <!-- categori section -->
+       <section class="container mx-auto py-20">
+          <h1 class="text-4xl font-bold text-center py-10"><span class="text-sky-600">Let's </span>Learn Vocabularies</h1>
+          <!-- category -->
+           <div id="categori-container" class="flex justify-center gap-8">
+           </div>
+
+           <!--displayCategoryWord show-->
+           <section id="displayCategoryWord" class=" grid grid-cols-3 gap-10  bg-slate-200 mt-20">
+       
+            <div class="col-span-full text-center flex flex-col justify-center items-center py-20">
+                <img class="w-[120px]" src="./assets/alert-error.png" alt="">
+                <p>আপনি এখনো কোন Lesson Select করেন ন</p>
+                <h2 class="text-2xl font-bold">একটি Lesson Select করুন।</h2>
+            </div>
+        </section>
+        <!-- Open the modal using ID.showModal() method -->
+            <!-- <button class="btn" onclick="my_modal_1.showModal()">open modal</button> -->
+            <dialog id="my_modal_1" class="modal">
+              <div class="modal-box">
+                <h3 class="text-lg font-bold">Hello!</h3>
+                <p class="py-4">Press ESC key or click the button below to close</p>
+                <div class="modal-action">
+                  <form method="dialog">
+                    <!-- if there is a button in form, it will close the modal -->
+                    <button class="btn">Close</button>
+                  </form>
+                </div>
+              </div>
+            </dialog>
+        </section>
 
     <!-- FAQ section start here -->
     <section class="container mx-auto py-20">
@@ -107,5 +145,8 @@
     </div>
    </div>
    </footer>
+
+
+   <script src="./script/app..js"></script>
 </body>
 </html>

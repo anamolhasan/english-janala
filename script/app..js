@@ -141,7 +141,7 @@ const displayCategoryWord = (words)=>{
             <div class=" text-center space-y-3">
                 <h2 class="text-2xl font-bold">${word.word}</h2>
                 <p>${Object.keys(word)[3]} / ${Object.keys(word)[4]}</p>
-                <p class='text-sm font-semibold text-gray-500'>${word.meaning == null ?``:`${word.meaning}`} , ${word.pronunciation}</p>
+                <p class='text-sm font-semibold text-gray-500'>${word.meaning == null ?`অর্থ পাওয়া যায় নাই`:`${word.meaning}`} / ${word.pronunciation}</p>
              </div>
             <div class="flex  justify-between px-8">
                 <i class="fa-solid fa-circle-info" onclick='loadWordDetails(${word.id})'></i>

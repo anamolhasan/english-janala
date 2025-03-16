@@ -20,8 +20,8 @@
   </style>
 </head>
 <body>
-    <header class="container mx-auto  ">
-        <nav class="">
+    <header class="container mx-auto" >
+        <nav class="hidden" id="navbar">
             <div class="navbar  shadow-sm">
                 <div class="flex-1">
                   <a class="btn btn-ghost text-xl font-bold">English <img src="./assets/logo.png" alt="">জানালা</a>
@@ -30,7 +30,7 @@
                   <ul class="menu menu-horizontal px-1 gap-5">
                     <a a href="#FAQ"><button class="btn btn-outline btn-primary font-bold"><i class="fa-regular fa-circle-question "></i>FAQ</button></a>
                     <a a href="#Learn"><button class="btn btn-outline btn-primary font-bold"><i class="fa-solid fa-book-open"></i>Learn</button></a>
-                    <li><button class="btn btn-outline btn-primary font-bold"><i class="fa-solid fa-right-from-bracket"></i>Logout</button></li>
+                    <li><button class="btn btn-outline btn-primary font-bold" id="logout"><i class="fa-solid fa-right-from-bracket"></i>Logout</button></li>
                     
                   </ul>
                 </div>
@@ -38,17 +38,17 @@
         </nav>
 
         <!-- banner section start here -->
-         <section>
+         <section id="banner">
             <div class="">
                 <div class=" grid grid-cols-2 gap-4 py-20">
                   <div class="my-20">
                     <h1 class="text-5xl font-bold"><span class="text-sky-600">English</span> is Easy!!</h1>
                     <p class="py-6">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
                     <div class="space-y-5">
-                        <input type="text" placeholder="Enter Your Name" class="input" />
-                    <input type="text" placeholder="Type digite(123456)" class="input" />
+                    <input type="text" placeholder="Enter Your Name" class="input" id="account-name" />
+                    <input type="text" placeholder="Enter Your digite (123456)" class="input" id="digite" />
                     <p>
-                        <button class="btn btn-primary">Get Started</button>
+                        <button class="btn btn-primary" id="login-control">Get Started</button>
                     </p>
                     </div>
                   </div>
@@ -62,7 +62,7 @@
     </header>
    <main>
        <!-- categori section -->
-       <section class="container mx-auto py-20" id="Learn">
+       <section class="container mx-auto py-20 hidden" id="Learn">
           <h1 class="text-4xl font-bold text-center py-10"><span class="text-sky-600">Let's </span>Learn Vocabularies</h1>
           <!-- category -->
            <div id="categori-container" class="flex justify-center gap-8">
@@ -98,7 +98,7 @@
         </section>
 
     <!-- FAQ section start here -->
-    <section class="container mx-auto py-20" id="FAQ">
+    <section class="container mx-auto py-20 hidden" id="FAQ">
         <h1 class="text-4xl font-bold text-center py-10"><span class="text-sky-600">Frequently</span> Asked Questions</h1>
 
         <div class="collapse collapse-plus bg-base-100 border border-base-300">
@@ -174,9 +174,11 @@
         <div class="space-y-2">
             <p class="text-center text-gray-500 font-bold">Follow us</p>
             <div class="flex gap-4">
-                <img src="./assets/fb-thumb.png" alt="">
-                <img src="./assets/youtube-thumb.png" alt="">
-                <img src="./assets/instagram-thumb.png" alt="">
+              <a><i class="fa-brands fa-facebook hover:text-red-600 text-xl cursor-pointer"></i></a>
+              <a><i class="fa-brands fa-youtube hover:text-red-600 text-xl cursor-pointer"></i></a>
+              <a><i class="fa-brands fa-instagram hover:text-red-600 text-xl cursor-pointer"></i></a>
+              <a><i class="fa-brands fa-github hover:text-red-600 text-xl cursor-pointer"></i></a>
+                
             </div>
         </div>
     </div>
@@ -184,6 +186,7 @@
    </footer>
 
 
+   <script src="./script/login.js"></script>
    <script src="./script/app..js"></script>
 </body>
 </html>

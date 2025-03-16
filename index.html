@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,8 +28,8 @@
                 </div>
                 <div class="flex-none">
                   <ul class="menu menu-horizontal px-1 gap-5">
-                    <li><button class="btn btn-outline btn-primary font-bold"><i class="fa-regular fa-circle-question "></i>FAQ</button></li>
-                    <li><button class="btn btn-outline btn-primary font-bold"><i class="fa-solid fa-book-open"></i>Learn</button></li>
+                    <a a href="#FAQ"><button class="btn btn-outline btn-primary font-bold"><i class="fa-regular fa-circle-question "></i>FAQ</button></a>
+                    <a a href="#Learn"><button class="btn btn-outline btn-primary font-bold"><i class="fa-solid fa-book-open"></i>Learn</button></a>
                     <li><button class="btn btn-outline btn-primary font-bold"><i class="fa-solid fa-right-from-bracket"></i>Logout</button></li>
                     
                   </ul>
@@ -62,7 +62,7 @@
     </header>
    <main>
        <!-- categori section -->
-       <section class="container mx-auto py-20">
+       <section class="container mx-auto py-20" id="Learn">
           <h1 class="text-4xl font-bold text-center py-10"><span class="text-sky-600">Let's </span>Learn Vocabularies</h1>
           <!-- category -->
            <div id="categori-container" class="flex justify-center gap-8">
@@ -98,7 +98,7 @@
         </section>
 
     <!-- FAQ section start here -->
-    <section class="container mx-auto py-20">
+    <section class="container mx-auto py-20" id="FAQ">
         <h1 class="text-4xl font-bold text-center py-10"><span class="text-sky-600">Frequently</span> Asked Questions</h1>
 
         <div class="collapse collapse-plus bg-base-100 border border-base-300">

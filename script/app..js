@@ -1,3 +1,4 @@
+
 function removeActiveClass(){
     const activeButtons = document.getElementsByClassName('active')
     for (const btn of activeButtons) {
@@ -20,24 +21,26 @@ const loadCategory = async () => {
 };
 
 // load words 
-const loadCategoryWord =  (id) => {
-    // try {
-    //     const response = await fetch(`https://openapi.programming-hero.com/api/level/${id}`);
-    //     const data = await response.json();
-    //     displayCategoryWord(data.data);
+const loadCategoryWord = (id) => {
+    const url = `https://openapi.programming-hero.com/api/level/${id}`;
+    show("spiner")  
 
-    // } catch (error) {
-    //     console.error("Error loading categories:", error);
-    // }
-    const url = `https://openapi.programming-hero.com/api/level/${id}`
     fetch(url)
-      .then(res => res.json())
-      .then((data)=>{
-        removeActiveClass()
-         const clickedButton = document.getElementById(`btn-${id}`)
-         clickedButton.classList.add('active')
-        displayCategoryWord(data.data);
+      .then(res => res.json())  // রেসপন্স পার্স করুন
+      .then((data) => {
+        removeActiveClass();  // আগে থেকে সক্রিয় ক্লাস মুছে ফেলুন
+        const clickedButton = document.getElementById(`btn-${id}`);
+        clickedButton.classList.add('active');  // ক্লিক করা বাটনে active ক্লাস যোগ করুন
+       
+   
+        displayCategoryWord(data.data);  // ক্যাটাগরি ওয়ার্ড ডিসপ্লে করুন
+
+        makeHide("spiner");  // ডেটা লোড হওয়ার পর স্পিনার লুকান
       })
+      .catch((error) => {
+        console.error("Error loading categories:", error);
+        makeHide("spiner");  // যদি কোনো সমস্যা হয়, স্পিনার লুকান
+      });
 };
 
 
@@ -154,6 +157,15 @@ function pronounceWord(word) {
     const utterance = new SpeechSynthesisUtterance(word);
     utterance.lang = 'en-EN'; 
     window.speechSynthesis.speak(utterance);
+}
+
+
+const makeHide = (id) => {
+    document.getElementById(id).style.display='none';
+}
+
+const show = (id) => {
+    document.getElementById(id).style.display = "block";
 }
 // Call the function
 loadCategory();

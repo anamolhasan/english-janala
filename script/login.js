@@ -16,7 +16,7 @@ document.getElementById('login-control').addEventListener('click', (event) => {
     }
 
     if (digiteNumber === 123456) {
-        alert('✅ লগইন সফল: Welcome, ' + accountName + '!');
+        Swal.fire('✅ লগইন সফল: Welcome, ' + accountName + '!');
 
         // মেনু আইটেম দেখানো
         makeShow("navbar");
@@ -31,7 +31,8 @@ document.getElementById('login-control').addEventListener('click', (event) => {
 
 document.getElementById("logout").addEventListener('click', (event)=>{
     event.preventDefault()
-
+    const accountName = document.getElementById('account-name').value.trim();
+    Swal.fire('✅ লগ আউট সফল: Welcome, ' + accountName + '!');
     makeHidebanner("navbar")
     makeHidebanner("Learn")
     makeHidebanner("FAQ")

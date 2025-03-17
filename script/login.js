@@ -6,12 +6,12 @@ document.getElementById('login-control').addEventListener('click', (event) => {
     const digiteNumber = Number(digite);
 
     if (!accountName) {
-        alert('❌ ভুল অ্যাকাউন্ট: অ্যাকাউন্ট নেম দিতে হবে!');
+        Swal.fire('❌ ভুল অ্যাকাউন্ট: অ্যাকাউন্ট নেম দিতে হবে!');
         return;
     }
 
     if (isNaN(digiteNumber)) {
-        alert('❌ ভুল পিন: শুধুমাত্র সংখ্যা দিন!');
+        Swal.fire('❌ ভুল পিন: শুধুমাত্র সংখ্যা দিন!');
         return;
     }
 
@@ -25,7 +25,7 @@ document.getElementById('login-control').addEventListener('click', (event) => {
         makeHidebanner("banner")
 
     } else {
-        alert('❌ ভুল পিন: Pin ঠিক নেই');
+        Swal.fire('❌ ভুল পিন: Pin ঠিক নেই');
     }
 });
 

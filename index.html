@@ -24,12 +24,12 @@
 </head>
 <body>
     <header class="container mx-auto" >
-        <nav class="hidden" id="navbar">
-            <div class="navbar  shadow-sm">
-                <div class="flex-1">
-                  <a class="btn btn-ghost text-xl font-bold">English <img src="./assets/logo.png" alt="">জানালা</a>
+        <nav class="hidden fixed top-0 left-0 w-full bg-white shadow-md z-50" id="navbar">
+            <div class="navbar  shadow-sm ">
+                <div class="flex-1 ml-10">
+                  <a class="flex items-center  text-xl font-bold " id="home" >English <img src="./assets/logo.png" alt="">জানালা</a>
                 </div>
-                <div class="flex-none">
+                <div class="flex-none mr-10">
                   <ul class="menu menu-horizontal px-1 gap-5">
                     <a a href="#FAQ"><button class="btn btn-outline btn-primary font-bold"><i class="fa-regular fa-circle-question "></i>FAQ</button></a>
                     <a a href="#Learn"><button class="btn btn-outline btn-primary font-bold"><i class="fa-solid fa-book-open"></i>Learn</button></a>
@@ -78,9 +78,9 @@
         </div>
           <!-- loding end here -->
            <!--displayCategoryWord show-->
-           <section id="displayCategoryWord" class=" grid grid-cols-3 gap-10  bg-slate-200 mt-20">
+           <section id="displayCategoryWord" class=" grid grid-cols-3 gap-10    mt-20">
        
-            <div class="col-span-full text-center flex flex-col justify-center items-center pb-20">
+            <div class="col-span-full text-center flex flex-col justify-center items-center py-20 bg-slate-200 rounded-lg space-y-3">
                 <img class="w-[120px]" src="./assets/alert-error.png" alt="">
                 <p>আপনি এখনো কোন Lesson Select করেন ন</p>
                 <h2 class="text-2xl font-bold">একটি Lesson Select করুন।</h2>
@@ -91,8 +91,8 @@
             <dialog id="modalWordDetails" class="modal">
               <div class="modal-box" >
                 <div id="details-container">
-                  <h3 class="text-lg font-bold">Hello!</h3>
-                <p class="py-4">Press ESC key or click the button below to close</p>
+                  <!-- <h3 class="text-lg font-bold">Hello!</h3>
+                <p class="py-4">Press ESC key or click the button below to close</p> -->
                 
                 </div>
               </div>
@@ -104,83 +104,92 @@
     <section class="container mx-auto py-20 hidden" id="FAQ">
         <h1 class="text-4xl font-bold text-center py-10"><span class="text-sky-600">Frequently</span> Asked Questions</h1>
 
-        <div class="collapse collapse-plus bg-base-100 border border-base-300">
+         <div class="space-y-5">
+          <div class="collapse collapse-plus bg-slate-300 border-2 border-base-300 shadow-lg">
             <input type="radio" name="my-accordion-3" checked="checked" />
             <div class="collapse-title font-semibold">1. the difference between var, let, and const ?</div>
-            <div class="collapse-content text-sm">1️⃣ var ফাংশন-স্কোপড, পুনরায় ডিক্লেয়ার করা যায়, এবং hoisting সমস্যা তৈরি করতে পারে – এড়িয়ে চলা উচিত।
-              2️⃣ let ব্লক-স্কোপড, পুনরায় ডিক্লেয়ার করা যায় না, তবে মান পরিবর্তন করা যায় – নিরাপদ এবং বেশি ব্যবহারযোগ্য।
-              3️⃣ const ব্লক-স্কোপড, একবার মান সেট করলে পরিবর্তন করা যায় না – যখন মান পরিবর্তন করার প্রয়োজন নেই তখন এটি সেরা বিকল্প।</div>
+            <div class="collapse-content text-sm bg-white">
+              <h2 class="text-xl">🔥 Summary of Differences:</h2>
+              <ul>
+                <li>1. var → function-scoped, allows redeclaration and reassignment, hoisted as undefined.</li>
+                <li>2. let → block-scoped, no redeclaration, allows reassignment, safer than var.</li>
+                <li>3. const → block-scoped, no redeclaration, no reassignment (except modifying object properties).</li>
+              </ul>
+            </div>
           </div>
-          <div class="collapse collapse-plus bg-base-100 border border-base-300">
+
+          <div class="collapse collapse-plus bg-slate-300 border-2 border-base-300 shadow-lg">
             <input type="radio" name="my-accordion-3" />
             <div class="collapse-title font-semibold">2.the difference between map(), forEach(), and filter() ?</div>
-            <div class="collapse-content text-sm">1️⃣ map() – প্রতিটি এলিমেন্টের পরিবর্তিত মান নিয়ে নতুন অ্যারে তৈরি করে।
-              2️⃣ forEach() – প্রতিটি এলিমেন্টের জন্য কাজ করে, কিছুই রিটার্ন করে না।
-              3️⃣ filter() – নির্দিষ্ট শর্ত অনুযায়ী কিছু এলিমেন্ট বেছে নিয়ে নতুন অ্যারে তৈরি করে।</div>
+            <div class="collapse-content text-sm bg-white">
+              <h2 class="text-xl">🔥  Key Differences in Simple Terms</h2>
+              <ul>
+                <li>1. map() transforms each element and returns a new array.</li>
+                <li>2. forEach() loops over elements but does not return anything.</li>
+                <li>3. filter() selects elements based on a condition and returns a new array.</li>
+              </ul>
+            </div>
           </div>
-          <div class="collapse collapse-plus bg-base-100 border border-base-300">
+
+          <div class="collapse collapse-plus bg-slate-300 border-2 border-base-300 shadow-lg">
             <input type="radio" name="my-accordion-3" />
             <div class="collapse-title font-semibold">3.  explain arrow functions and how they are different from regular functions ?</div>
-            <div class="collapse-content text-sm">Arrow Function বনাম Regular Function (সংক্ষেপে)
-              ১️⃣ সংজ্ঞা:
-              Arrow Function (=>) হল সংক্ষিপ্ত ফাংশন লেখার একটি উপায়, যা ES6-এ যোগ হয়েছে। Regular Function-এর তুলনায় এটি কম লিখতে হয় এবং this এর আচরণ ভিন্ন।
-              
-              ২️⃣ পার্থক্য:
-              
-              this: Arrow Function this কে প্যারেন্ট স্কোপ থেকে নেয় (lexical this), কিন্তু Regular Function এর this ডায়নামিকভাবে পরিবর্তন হয়।
-              arguments: Regular Function-এ arguments অবজেক্ট পাওয়া যায়, কিন্তু Arrow Function-এ এটি নেই।
-              Hoisting: Regular Function hoisting সাপোর্ট করে, কিন্তু Arrow Function hoisting হওয়ার আগে ব্যবহার করলে error দেয়।
-              Implicit Return: Arrow Function এক লাইনের হলে return লেখার দরকার হয় না, কিন্তু Regular Function-এ return অবশ্যই লিখতে হয়।
-              Object Return: Arrow Function-এ {} দিলে ({}) আকারে লিখতে হয়, নাহলে undefined হয়।
-              ৩️⃣ ব্যবহার ক্ষেত্র:
-              
-              Arrow Function সংক্ষিপ্ত এবং অ্যারে মেথড (map(), filter()) ইত্যাদিতে ভালো কাজ করে।
-              Regular Function প্রয়োজন যেখানে this ও arguments দরকার হয় বা মেথড হিসেবে ব্যবহার করতে হয়।
-              🚀 সংক্ষেপ: Arrow Function সহজ ও সংক্ষিপ্ত, কিন্তু this ও arguments ব্যবহারের ক্ষেত্রে Regular Function বেশি উপযোগী।</div>
+            <div class="collapse-content text-sm bg-white"> <h2 class="text-xl">🔥 Summary of Differences:</h2>
+              <ul>
+                <li>1. Syntax: Arrow functions are more concise.</li>
+                <li>2. this: In normal functions, this is dynamic, while in arrow functions, it is lexical (inherited from the parent scope).</li>
+                <li>3. arguments: Normal functions have the arguments object, while arrow functions use the rest parameter (...args).</li>
+                <li>4. Constructor: Normal functions can be used with new, but arrow functions cannot.</li>
+                <li>5. Hoisting: Normal functions are hoisted, while arrow functions are not.</li>
+              </ul>
+            </div>
           </div>
-          <div class="collapse collapse-plus bg-base-100 border border-base-300">
+
+          <div class="collapse collapse-plus bg-slate-300 border-2 border-base-300 shadow-lg">
             <input type="radio" name="my-accordion-3" />
             <div class="collapse-title font-semibold">4.how JavaScript Promises work ?</div>
-            <div class="collapse-content text-sm">JavaScript Promises - সংক্ষেপে
-              Promise হল JavaScript-এর একটি অবজেক্ট, যা ভবিষ্যতে কিছু মান বা ত্রুটি ফেরত দেওয়ার প্রতিশ্রুতি দেয়। এটি সাধারণত asynchronous কোড পরিচালনা করতে ব্যবহৃত হয়।
-              
-              Promise তিনটি অবস্থায় থাকতে পারে:
-              
-              Pending (অপেক্ষমাণ): Promise এখনো সম্পন্ন হয়নি।
-              Fulfilled (সম্পন্ন): Promise সফলভাবে শেষ হয়েছে এবং মান ফেরত দেওয়া হয়েছে।
-              Rejected (বাতিল): Promise ব্যর্থ হয়েছে এবং একটি ত্রুটি ফেরত দিয়েছে।
-              then() ব্যবহার করা হয় Promise সফল হলে কাজ করতে, catch() ব্যর্থ হলে ত্রুটি ধরতে, এবং finally() সবসময় কাজ করবে, সফল বা ব্যর্থ যাই হোক।
-              
-              async/await ব্যবহার করলে Promise হ্যান্ডলিং আরো সহজ হয়, যেখানে await Promise শেষ হওয়া পর্যন্ত অপেক্ষা করে।
-              
-              Promise Chaining একটি প্রক্রিয়া যেখানে একের পর এক Promise সিকোয়েন্সে চলে, যাতে কোডের 흐ারা আরো পরিষ্কার হয়।
-              
-              উপসংহার: Promises asynchronous কাজ হ্যান্ডল করার জন্য ব্যবহৃত হয় এবং এটি callback hell এড়াতে সাহায্য করে।</div>
+            <div class="collapse-content text-sm bg-white">
+              <ul>
+                <li>Promise is a representation of the completion (or failure) of an asynchronous operation.</li>
+                <li>It is resolved with a value or rejected with an error.</li>
+                <li>.then() is used to handle the success result, and .catch() is used to handle errors.</li>
+                <li>async and await make working with Promises simpler and more readable.</li>
+                <li>Promise.all() waits for all Promises to be fulfilled, while Promise.race() returns as soon as any Promise is fulfilled or rejected.</li>
+              </ul>
+            </div>
           </div>
-          <div class="collapse collapse-plus bg-base-100 border border-base-300">
+
+          <div class="collapse collapse-plus bg-slate-300 border-2 border-base-300 shadow-lg">
             <input type="radio" name="my-accordion-3" />
             <div class="collapse-title font-semibold">5.how closures work in JavaScript ?</div>
-            <div class="collapse-content text-sm">Closure হল ফাংশন এবং তার বাইরের স্কোপের ভ্যারিয়েবলগুলির সংমিশ্রণ। এটি ডাটা গোপনীয়তা এবং স্টেট সংরক্ষণ করতে ব্যবহৃত হয়, যা asynchronous বা ফাংশনাল প্রোগ্রামিং এ গুরুত্বপূর্ণ।</div>
+            <div class="collapse-content text-sm bg-white">
+              <ul>
+                <li>A closure is a function that retains access to its lexical scope even after the outer function has returned.</li>
+                <li>Closures enable features like data encapsulation and private variables, making JavaScript more powerful and flexible.</li>
+                <li>Closures can be used for creating function factories, maintaining state, and handling asynchronous operations like event handlers.</li>
+              </ul></div>
           </div>
+         </div>
+
     </section>
    </main>
-   <footer class="border-t-2">
-   <div class="container mx-auto py-20 space-y-5">
+   <footer class="border-t bg-slate-200">
+   <div class="container mx-auto py-10 space-y-5">
     <div class="">
-        <a class="flex gap-2 items-center text-xl font-bold">English <img src="./assets/logo.png" alt="">জানালা</a>
+        <a class="flex gap-2 items-center text-xl font-bold" href="#home">English <img src="./assets/logo.png" alt="">জানালা</a>
       </div>
     <div class="flex justify-between items-center">
         <div>
-            <h2 class=" font-bold pb-1">ইংরেজি শিখুন সহজে</h2>
+            <h2 class=" font-bold pb-1" >ইংরেজি শিখুন সহজে</h2>
             <p>Providing ED-Tech Applications since 2025</p>
         </div>
         <div class="space-y-2">
             <p class="text-center text-gray-500 font-bold">Follow us</p>
             <div class="flex gap-4">
-              <a><i class="fa-brands fa-facebook hover:text-red-600 text-xl cursor-pointer"></i></a>
-              <a><i class="fa-brands fa-youtube hover:text-red-600 text-xl cursor-pointer"></i></a>
-              <a><i class="fa-brands fa-instagram hover:text-red-600 text-xl cursor-pointer"></i></a>
-              <a><i class="fa-brands fa-github hover:text-red-600 text-xl cursor-pointer"></i></a>
+              <a href="https://www.facebook.com/an.am.hsan.2024?mibextid=ZbWKwL" target="_blank"><i class="fa-brands fa-facebook hover:text-red-600 text-xl cursor-pointer"></i></a>
+              <a href="https://www.youtube.com/@ProgrammingHeroCommunity" target="_blank"><i class="fa-brands fa-youtube hover:text-red-600 text-xl cursor-pointer"></i></a>
+              <a href="" target="_blank"><i class="fa-brands fa-instagram hover:text-red-600 text-xl cursor-pointer"></i></a>
+              <a href="https://github.com/anamolhasan?tab=repositories" target="_blank"><i class="fa-brands fa-github hover:text-red-600 text-xl cursor-pointer"></i></a>
                 
             </div>
         </div>

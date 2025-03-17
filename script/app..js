@@ -53,7 +53,7 @@ const loadWordDetails = (id) => {
         })
         .catch(err => console.error("Error fetching data:", err)); // Error handling
 };
-
+// modal data show
 const displayWordDetails = (word) => {
     console.log(word.data.synonyms); // ডাটা চেক করার জন্য
 
@@ -68,7 +68,7 @@ const displayWordDetails = (word) => {
     .join(' ');
 
     detailsContainer.innerHTML = `
-        <div class=" bg-base-100 w-96 shadow-sm p-4">
+        <div class=" bg-base-100  shadow-sm p-4">
             <h2 class=" text-2xl font-bold">${word.data.word} (<i class="fa-solid fa-microphone-lines"></i>:${word.data.pronunciation == null ?``:`${word.data.pronunciation}`} )</h2>
            
            <div>
@@ -85,9 +85,9 @@ const displayWordDetails = (word) => {
                     </div>
                 </div>
 
-            <div class="modal-action">
+            <div class="mt-4">
                 <form method="dialog">
-                    <button class="btn">Close</button>
+                    <button class="btn">Complete Learning</button>
                 </form>
             </div>
         </div>
@@ -124,7 +124,7 @@ const displayCategoryWord = (words)=>{
 
     if(words.length ==0){
         displayCategoryWord.innerHTML=`
-        <div class="col-span-full text-center flex flex-col justify-center items-center py-20">
+        <div class="col-span-full text-center flex flex-col justify-center items-center py-20 bg-slate-200 rounded-lg space-y-3">
              <img class="w-[120px]" src="./assets/alert-error.png" alt="">
              <p>এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
               <h2 class="text-2xl font-bold">নেক্সট Lesson এ যান</h2>
@@ -137,15 +137,15 @@ const displayCategoryWord = (words)=>{
         // console.log(word)
         const div = document.createElement('div')
         div.innerHTML=`
-        <div class="bg-white w-96  border-2 py-8 space-y-5">
-            <div class=" text-center space-y-3">
+        <div class=" bg-white   border-2 pt-8 pb-5 space-y-5 rounded-md hover:bg-slate-100">
+            <div class=" text-center space-y-3  ">
                 <h2 class="text-2xl font-bold">${word.word}</h2>
                 <p>${Object.keys(word)[3]} / ${Object.keys(word)[4]}</p>
                 <p class='text-sm font-semibold text-gray-500'>${word.meaning == null ?`অর্থ পাওয়া যায় নাই`:`${word.meaning}`} / ${word.pronunciation}</p>
              </div>
             <div class="flex  justify-between px-8">
-                <i class="fa-solid fa-circle-info" onclick='loadWordDetails(${word.id})'></i>
-                <i onclick="pronounceWord('${word.word}')" class="fa-solid fa-volume-high"></i>
+                <i class="fa-solid fa-circle-info hover:bg-indigo-500 p-2 rounded-md hover:text-white" onclick='loadWordDetails(${word.id})'></i>
+                <i onclick="pronounceWord('${word.word}')" class="fa-solid fa-volume-high hover:bg-indigo-500 p-2 rounded-md hover:text-white"></i>
             </div>
         </div>
         `

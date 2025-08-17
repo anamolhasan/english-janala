@@ -9,6 +9,10 @@
 
 **📅 Deadline For 30 marks**: Any time after  19th March , 2025
 
+**netlify live link**:  https://english-janala-a06.netlify.app/
+
+**surge live link**:  https://english-janala-a06.surge.sh/
+
 ---
 ⚡ API Endpoints
 ---
